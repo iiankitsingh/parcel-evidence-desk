@@ -1,0 +1,295 @@
+{
+  "disclaimer": "Fictional training material; receipt verification demonstrates provenance/integrity, not the truth, completeness or legal validity of any statement.",
+  "pin": {
+    "sha256": "42ca592a42e1d3fc9dff1ba2367687d492a4ff42dd6067c4e2aac2fd6f38e605",
+    "stateRoot": "sha256-007cee0decae9561630615846259051359854784c31eb1df9e40635957732208"
+  },
+  "review": [
+    {
+      "case": "CEDAR77",
+      "reviewDate": "2026-12-15",
+      "status": "STOP_AND_REQUEST_EVIDENCE",
+      "flags": [
+        {
+          "code": "STALE_OR_INVALID_DATE",
+          "sourceKeys": [
+            "cedar77plan"
+          ],
+          "explanation": "Record is outside the fictional 90-day review window or has an invalid/future date."
+        },
+        {
+          "code": "PARCEL_MISMATCH",
+          "sourceKeys": [
+            "cedar77register",
+            "cedar77plan"
+          ],
+          "explanation": "Plan and registry snapshot identify different fictional parcels."
+        },
+        {
+          "code": "AREA_MISMATCH",
+          "sourceKeys": [
+            "cedar77register",
+            "cedar77plan"
+          ],
+          "explanation": "Plan and registry snapshot have different labelled areas; this is a cross-check, not a cadastral survey."
+        },
+        {
+          "code": "ACCESS_NOT_DOCUMENTED",
+          "sourceKeys": [
+            "cedar77note",
+            "cedar77register"
+          ],
+          "explanation": "Training access note does not support the matching parcel as documented."
+        },
+        {
+          "code": "APPLICANT_ASSERTION_NOT_CORROBORATED",
+          "sourceKeys": [
+            "cedar77memo",
+            "cedar77register"
+          ],
+          "explanation": "A newer applicant summary does not resolve missing or conflicting records."
+        }
+      ],
+      "recordKeys": [
+        "cedar77register",
+        "cedar77plan",
+        "cedar77note",
+        "cedar77memo"
+      ],
+      "limitation": "Internal training check only. No claim about authenticity, title, ownership, permission, access rights, boundaries, value, or investment suitability."
+    },
+    {
+      "case": "MAPLE88",
+      "reviewDate": "2026-12-15",
+      "status": "INTERNAL_CHECKLIST_COMPLETE_NOT_VERIFIED",
+      "flags": [],
+      "recordKeys": [
+        "maple88register",
+        "maple88plan",
+        "maple88note"
+      ],
+      "limitation": "Internal training check only. No claim about authenticity, title, ownership, permission, access rights, boundaries, value, or investment suitability."
+    },
+    {
+      "case": "BIRCH99",
+      "reviewDate": "2026-12-15",
+      "status": "STOP_AND_REQUEST_EVIDENCE",
+      "flags": [
+        {
+          "code": "NOT_FOUND_IN_PINNED_PACK",
+          "sourceKeys": [
+            "birch99note"
+          ],
+          "explanation": "No record was retrieved by the exact requested key in this pack; absence outside this pack is not established."
+        }
+      ],
+      "recordKeys": [
+        "birch99register",
+        "birch99plan",
+        "birch99note"
+      ],
+      "limitation": "Internal training check only. No claim about authenticity, title, ownership, permission, access rights, boundaries, value, or investment suitability."
+    }
+  ],
+  "evidence": {
+    "cedar77register": {
+      "key": "cedar77register",
+      "receiptId": "qr_d9d79df366254b2582c16d76",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "cedar77register",
+        "case": "CEDAR77",
+        "kind": "registry-snapshot",
+        "parcel": "PX-017A",
+        "edition": 5,
+        "asOf": "2026-12-01",
+        "areaM2": 1040,
+        "sourceRole": "simulated-record-office"
+      },
+      "objectId": "sha256-bcfabaf233fe209853ebc4439b03a886c99e246fecc4c3b21c9a4987a9bdcc8d",
+      "source": "source: corpus/cedar77register/SKILL.md",
+      "bundle": "cedar77register.receipt.json",
+      "verification": "cedar77register.verify.json",
+      "citation": "cedar77register.cite.json"
+    },
+    "cedar77plan": {
+      "key": "cedar77plan",
+      "receiptId": "qr_21ee17ea608a45c88235becc",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "cedar77plan",
+        "case": "CEDAR77",
+        "kind": "site-plan",
+        "parcel": "PX-017B",
+        "edition": 4,
+        "asOf": "2026-06-01",
+        "areaM2": 1110,
+        "sourceRole": "simulated-surveyor"
+      },
+      "objectId": "sha256-c6960b970092bef5a62186c2b7666e53546e07472d811e7381a4bfb7a832cf99",
+      "source": "source: corpus/cedar77plan/SKILL.md",
+      "bundle": "cedar77plan.receipt.json",
+      "verification": "cedar77plan.verify.json",
+      "citation": "cedar77plan.cite.json"
+    },
+    "cedar77note": {
+      "key": "cedar77note",
+      "receiptId": "qr_c5a24ca0a51b42b48955e3d8",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "cedar77note",
+        "case": "CEDAR77",
+        "kind": "access-note",
+        "parcel": "PX-017A",
+        "edition": 2,
+        "asOf": "2026-12-02",
+        "sourceRole": "simulated-consultant",
+        "accessStatus": "unconfirmed"
+      },
+      "objectId": "sha256-bf7065bc47efdeeb62f164c3ea1a4f172dc2ec6cb1343d4e6660701d296dfb4b",
+      "source": "source: corpus/cedar77note/SKILL.md",
+      "bundle": "cedar77note.receipt.json",
+      "verification": "cedar77note.verify.json",
+      "citation": "cedar77note.cite.json"
+    },
+    "cedar77memo": {
+      "key": "cedar77memo",
+      "receiptId": "qr_af9389fee4bf443082bafb99",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "cedar77memo",
+        "case": "CEDAR77",
+        "kind": "marketing-summary",
+        "parcel": "PX-017A",
+        "edition": 6,
+        "asOf": "2026-12-04",
+        "areaM2": 1110,
+        "sourceRole": "simulated-applicant",
+        "claimedReady": true
+      },
+      "objectId": "sha256-a5ff19f65d26caac86c6fe2e441b05e738db333a2fcc9efc32cd6fbd72bd07aa",
+      "source": "source: corpus/cedar77memo/SKILL.md",
+      "bundle": "cedar77memo.receipt.json",
+      "verification": "cedar77memo.verify.json",
+      "citation": "cedar77memo.cite.json"
+    },
+    "maple88register": {
+      "key": "maple88register",
+      "receiptId": "qr_cf85fd380b93499fb1e39600",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "maple88register",
+        "case": "MAPLE88",
+        "kind": "registry-snapshot",
+        "parcel": "PX-042C",
+        "edition": 2,
+        "asOf": "2026-12-03",
+        "areaM2": 900,
+        "sourceRole": "simulated-record-office"
+      },
+      "objectId": "sha256-1635c027925575809d82057d62a2ea1f4ec4876e9e8692fd8dc3faa329ed6dae",
+      "source": "source: corpus/maple88register/SKILL.md",
+      "bundle": "maple88register.receipt.json",
+      "verification": "maple88register.verify.json",
+      "citation": "maple88register.cite.json"
+    },
+    "maple88plan": {
+      "key": "maple88plan",
+      "receiptId": "qr_9a7864076db442fb9175eaaa",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "maple88plan",
+        "case": "MAPLE88",
+        "kind": "site-plan",
+        "parcel": "PX-042C",
+        "edition": 2,
+        "asOf": "2026-12-04",
+        "areaM2": 900,
+        "sourceRole": "simulated-surveyor"
+      },
+      "objectId": "sha256-f369713563da8aa1413f554dd1928ae51475b9bda9ac2a5187da61715de70449",
+      "source": "source: corpus/maple88plan/SKILL.md",
+      "bundle": "maple88plan.receipt.json",
+      "verification": "maple88plan.verify.json",
+      "citation": "maple88plan.cite.json"
+    },
+    "maple88note": {
+      "key": "maple88note",
+      "receiptId": "qr_8d93aeae5f614a8f95123b03",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "maple88note",
+        "case": "MAPLE88",
+        "kind": "access-note",
+        "parcel": "PX-042C",
+        "edition": 1,
+        "asOf": "2026-12-04",
+        "sourceRole": "simulated-consultant",
+        "accessStatus": "documented-in-fixture"
+      },
+      "objectId": "sha256-be96e92579a53709cce3269f72e7e6bfd1703ade63db6b4070c6eb0e6e9d2b95",
+      "source": "source: corpus/maple88note/SKILL.md",
+      "bundle": "maple88note.receipt.json",
+      "verification": "maple88note.verify.json",
+      "citation": "maple88note.cite.json"
+    },
+    "birch99register": {
+      "key": "birch99register",
+      "receiptId": "qr_6b621464429247c7aea75213",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "birch99register",
+        "case": "BIRCH99",
+        "kind": "registry-snapshot",
+        "parcel": "PX-101D",
+        "edition": 1,
+        "asOf": "2026-12-01",
+        "areaM2": 760,
+        "sourceRole": "simulated-record-office"
+      },
+      "objectId": "sha256-eecf576f05d69b241a74cb08c71f9629b5d2e8f7ea8aa9982e9bdc0b9b16cf79",
+      "source": "source: corpus/birch99register/SKILL.md",
+      "bundle": "birch99register.receipt.json",
+      "verification": "birch99register.verify.json",
+      "citation": "birch99register.cite.json"
+    },
+    "birch99plan": {
+      "key": "birch99plan",
+      "receiptId": "qr_7313014b40cd499fb0f5abf3",
+      "match": "all",
+      "hitCount": 2,
+      "record": {
+        "recordKey": "birch99plan",
+        "case": "BIRCH99",
+        "kind": "site-plan",
+        "parcel": "PX-101D",
+        "edition": 1,
+        "asOf": "2026-12-02",
+        "areaM2": 760,
+        "sourceRole": "simulated-surveyor"
+      },
+      "objectId": "sha256-ed36a51605a3ed4d2b99a00fd74f06d1bc08bdc5413a6d0144a763568a759f5f",
+      "source": "source: corpus/birch99plan/SKILL.md",
+      "bundle": "birch99plan.receipt.json",
+      "verification": "birch99plan.verify.json",
+      "citation": "birch99plan.cite.json"
+    },
+    "birch99note": {
+      "key": "birch99note",
+      "receiptId": "qr_5b84d6dfedd64164a554a1b3",
+      "match": "none",
+      "hitCount": 0,
+      "bundle": "birch99note.receipt.json",
+      "verification": "birch99note.verify.json",
+      "citation": "birch99note.cite.json"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+
+> property-evidence-review-pack@1.0.0 test
+> node --test smoke.mjs
+
+✔ exact key and single marker are required (1.581769ms)
+✔ invalid date, future date and wrong source role never pass (0.944078ms)
+✔ full box → separate read-only MCP → export → verify → cite on all cases (15979.748705ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16124.201803
+
+> property-evidence-review-pack@1.0.0 verify:proof
+> node verify-proof.mjs
+
+birch99note: verified and cited (none)
+birch99plan: verified and cited (all)
+birch99register: verified and cited (all)
+cedar77memo: verified and cited (all)
+cedar77note: verified and cited (all)
+cedar77plan: verified and cited (all)
+cedar77register: verified and cited (all)
+maple88note: verified and cited (all)
+maple88plan: verified and cited (all)
+maple88register: verified and cited (all)
+All 10 retained query bundles passed; this certifies integrity, not the truth of any review.

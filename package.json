@@ -1,0 +1,20 @@
+{
+  "name": "property-evidence-review-pack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic property-document evidence review exercise, using pinned local Knolo receipts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test smoke.mjs",
+    "demo": "node demo.mjs",
+    "verify:proof": "node verify-proof.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.4",
+    "@knolo/cli": "6.2.13",
+    "@knolo/mcp": "0.2.6"
+  }
+}

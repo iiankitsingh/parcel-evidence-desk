@@ -1,0 +1,11 @@
+{
+  "wrongBundlePin": {
+    "exitCode": 1,
+    "citationProduced": false,
+    "error": "knolo: Receipt bundle pack byte digest mismatch. Nothing was written."
+  },
+  "changedImageByte": {
+    "exitCode": 1,
+    "error": "knolo: Receipt bundle pack byte digest mismatch."
+  }
+}
