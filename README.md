@@ -16,7 +16,7 @@ These are nine original fictional records, not government records, private clien
 
 ## Run it
 
-Requirements: Node.js 20+ and npm. Tested on Linux x86_64 with Node v24.24.0 / npm 11.21.3 using published `@knolo/cli@6.2.13`, `@knolo/box@0.1.4`, `@knolo/mcp@0.2.6` (resolved core 6.2.7). Use the included lockfile.
+Requirements: Node.js 20+ and npm. The original demo was tested on Linux x86_64 with Node v24.24.0 / npm 11.21.3 and independently on macOS arm64 with Node v26.9.0 / npm 11.19.1 using published `@knolo/cli@6.2.13`, `@knolo/box@0.1.4`, `@knolo/mcp@0.2.6` (resolved core 6.2.7). Use the included lockfile. The follow-up verifier binding checks were tested on macOS arm64; see [audit results](AUDIT.md).
 
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
@@ -55,7 +55,7 @@ For the **missing-note** control, see the actual [zero-result bundle](proof/birc
 
 `smoke.mjs` validates wrong-key handling, malformed/future dates, wrong record source roles, all three dispositions, exact expected flag sets, nine records, ten replayable bundles and negative controls. It also requires the rebuilt V5 pin to equal the retained pin. Receipt timestamps can naturally change between independent builds; don't compare old and newly generated receipt-file hashes.
 
-`verify-proof.mjs` checks the retained image hash and replays all ten receipt bundles independently, then checks the saved cite object's bundle hash. This is not a verifier of legal facts or of the review prose. The source code and smoke suite show how the derived review was made.
+`verify-proof.mjs` checks the retained image hash and replays all ten receipt bundles independently, then checks the saved cite object's bundle hash. It requires the exact expected case/query set, checks each manifest row against the verified receipt and record extracted from its authorized image-byte range, and recomputes the structured review. The regression suite rejects a valid receipt from another case substituted into the manifest and an altered review disposition. This is not a verifier of legal facts or of the Markdown review prose. The source code and smoke suite show how the derived review was made.
 
 ## Knolo challenge entry
 
@@ -68,5 +68,5 @@ Source-code and original fictional content: [Apache-2.0](LICENSE). No upstream K
 - No real-world property details, laws or jurisdiction-specific rules.
 - A missing exact key is missing only from the searched dataset and selected result, not proven absent from a real registry.
 - No external enrichment, database connection, scanning or OCR.
-- Linux validation with installed package versions only; no claim of Windows/macOS testing.
+- Original demo validated on Linux and macOS arm64; follow-up verifier changes validated on macOS arm64 only. No claim of Windows testing.
 - A prize-pool contest is competitive, not a fixed reward or payment guarantee.

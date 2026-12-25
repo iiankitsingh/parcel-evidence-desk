@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
@@ -45,5 +47,33 @@ test('full box → separate read-only MCP → export → verify → cite on all 
     assert.notEqual(negatives.wrongBundlePin.exitCode,0);
     assert.equal(negatives.wrongBundlePin.citationProduced,false);
     assert.notEqual(negatives.changedImageByte.exitCode,0);
+  }finally{await rm(root,{recursive:true,force:true});}
+});
+
+test('retained proof rejects cross-case manifest evidence and altered structured review',async()=>{
+  const root=await mkdtemp(path.join(tmpdir(),'property-binding-test-'));
+  const verifier=fileURLToPath(new URL('./verify-proof.mjs',import.meta.url));
+  const source=fileURLToPath(new URL('./proof/',import.meta.url));
+  const run=dir=>spawnSync(process.execPath,[verifier,dir],{encoding:'utf8',timeout:60_000});
+  try{
+    const good=run(source);assert.equal(good.status,0,good.stderr);
+    const copy=path.join(root,'proof');await cp(source,copy,{recursive:true});
+    const manifestPath=path.join(copy,'review.json');
+    const original=JSON.parse(await readFile(manifestPath,'utf8'));
+    const receiptPath=path.join(copy,'cedar77register.receipt.json');
+    const originalReceipt=await readFile(receiptPath);
+    const wrongReceipt=JSON.parse(await readFile(path.join(copy,'maple88register.receipt.json'),'utf8'));
+    wrongReceipt.receipt.query='cedar77register';
+    await writeFile(receiptPath,JSON.stringify(wrongReceipt));
+    const relabelled=run(copy);assert.notEqual(relabelled.status,0);assert.match(relabelled.stderr,/cedar77register: expected exact query plan/);
+    await writeFile(receiptPath,originalReceipt);
+    const wrongCase=structuredClone(original);
+    wrongCase.evidence.cedar77register=wrongCase.evidence.maple88register;
+    await writeFile(manifestPath,JSON.stringify(wrongCase));
+    const wrong=run(copy);assert.notEqual(wrong.status,0);assert.match(wrong.stderr,/cedar77register: review evidence does not match verified receipt/);
+    const wrongReview=structuredClone(original);
+    wrongReview.review[0].status='INTERNAL_CHECKLIST_COMPLETE_NOT_VERIFIED';
+    await writeFile(manifestPath,JSON.stringify(wrongReview));
+    const changed=run(copy);assert.notEqual(changed.status,0);assert.match(changed.stderr,/saved structured review must match the verified evidence/);
   }finally{await rm(root,{recursive:true,force:true});}
 });
